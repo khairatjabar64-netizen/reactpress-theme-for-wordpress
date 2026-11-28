@@ -1,5 +1,5 @@
 /**
- * ReactPress Theme for WordPress — progressive enhancements.
+ * ReactPress Blog — progressive enhancements.
  * Sticky header, theme toggle, search modal, carousel, mobile menu, tag cloud, back-to-top.
  */
 ;(function () {
@@ -154,9 +154,17 @@
     var openers = document.querySelectorAll('[data-rp-search-open]')
     var closers = modal.querySelectorAll('[data-rp-search-close]')
     var lastFocus = null
+    var focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
     function isOpen() {
       return modal.classList.contains('is-open')
+    }
+
+    function getFocusable() {
+      return Array.prototype.slice.call(modal.querySelectorAll(focusableSelector)).filter(function (el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length)
+      })
     }
 
     function closeMobileMenu() {
@@ -207,6 +215,36 @@
       lastFocus = null
     }
 
+    function trapFocus(event) {
+      if (!isOpen() || event.key !== 'Tab') {
+        return
+      }
+
+      var focusable = getFocusable()
+      if (!focusable.length) {
+        event.preventDefault()
+        modal.focus()
+        return
+      }
+
+      var first = focusable[0]
+      var last = focusable[focusable.length - 1]
+      var active = document.activeElement
+
+      if (event.shiftKey) {
+        if (active === first || !modal.contains(active)) {
+          event.preventDefault()
+          last.focus()
+        }
+        return
+      }
+
+      if (active === last || !modal.contains(active)) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
     openers.forEach(function (button) {
       button.addEventListener('click', function (event) {
         event.preventDefault()
@@ -222,10 +260,28 @@
     })
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && isOpen()) {
+      if (!isOpen()) {
+        return
+      }
+      if (event.key === 'Escape') {
         event.preventDefault()
         close()
+        return
       }
+      trapFocus(event)
+    })
+
+    // Keep focus inside if something outside steals it while open.
+    document.addEventListener('focusin', function (event) {
+      if (!isOpen() || modal.contains(event.target)) {
+        return
+      }
+      var focusable = getFocusable()
+      if (focusable.length) {
+        focusable[0].focus()
+        return
+      }
+      modal.focus()
     })
 
     modal.addEventListener('submit', function (event) {

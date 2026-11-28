@@ -1,9 +1,9 @@
-=== ReactPress Theme for WordPress ===
+=== ReactPress Blog ===
 Contributors: reactpressjs
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.13
+Stable tag: 1.3.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, two-columns, custom-colors, custom-logo, custom-menu, featured-images, full-site-editing, block-patterns, block-styles, sticky-post, threaded-comments, translation-ready, wide-blocks, style-variations
@@ -12,7 +12,7 @@ Official ReactPress block theme for WordPress — hero carousel, category filter
 
 == Description ==
 
-ReactPress Theme for WordPress is a full site editing (block) theme for blogs and magazines, by [ReactPress](https://www.reactpress.cc/). The home layout includes a hero carousel, category filter pills, horizontal article cards, and a recommended readings + tags sidebar.
+ReactPress Blog is a full site editing (block) theme for blogs and magazines, by [ReactPress](https://www.reactpress.cc/). The home layout includes a hero carousel, category filter pills, horizontal article cards, and a recommended readings + tags sidebar.
 
 Theme homepage / product: https://www.reactpress.cc/
 
@@ -37,7 +37,7 @@ Features:
 3. Activate the theme.
 4. Optionally open Appearance → Editor to customize templates, styles, and navigation.
 5. Choose the Dark style under Styles if desired.
-6. Use Appearance → Customize → ReactPress Theme for WordPress for basic colors and feed options.
+6. Use Appearance → Customize → ReactPress Blog for basic colors and feed options.
 
 == Frequently Asked Questions ==
 
@@ -51,13 +51,17 @@ In the Site Editor, open Styles and select the "Dark" style variation.
 
 = Can I change the primary color? =
 
-Yes. Use Appearance → Customize → ReactPress Theme for WordPress → Colors, or Appearance → Editor → Styles → Colors.
+Yes. Use Appearance → Customize → ReactPress Blog → Colors, or Appearance → Editor → Styles → Colors.
 
 = How does infinite scroll work? =
 
-The home and archive feeds load the next page of posts automatically as you scroll. Turn it off under Appearance → Customize → ReactPress Theme for WordPress → Layout & Feed to restore classic pagination.
+The home and archive feeds load the next page of posts automatically as you scroll. Turn it off under Appearance → Customize → ReactPress Blog → Layout & Feed to restore classic pagination.
 
 == Changelog ==
+
+= 1.3.14 =
+* Rename the theme to ReactPress Blog (WordPress.org does not allow Theme or WordPress in the theme name).
+* Trap keyboard focus inside the search modal while it is open (Tab / Shift+Tab).
 
 = 1.3.13 =
 * Register navigation, wide alignment, HTML5, and threaded comments to match the theme tags.
@@ -130,7 +134,7 @@ The home and archive feeds load the next page of posts automatically as you scro
 * Fix Header Tools block crash (`wp_registration_enabled` was not a core function).
 * Fix Recommended Readings / Tags header wrapping and icon alignment.
 * Replace feed pagination with infinite scroll (Customizer toggle for classic pagination).
-* Add ReactPress Theme for WordPress Customizer panel for colors, auth buttons, sidebar width, and posts per page.
+* Add ReactPress Blog Customizer panel for colors, auth buttons, sidebar width, and posts per page.
 * Stabilize ServerSideRender error messages in the Site Editor.
 
 = 1.2.0 =
@@ -150,8 +154,8 @@ The home and archive feeds load the next page of posts automatically as you scro
 
 == Copyright ==
 
-ReactPress Theme for WordPress, Copyright 2024–2026 ReactPress / FECommunity
-ReactPress Theme for WordPress is distributed under the terms of the GNU GPL v2 or later.
+ReactPress Blog, Copyright 2024–2026 ReactPress / FECommunity
+ReactPress Blog is distributed under the terms of the GNU GPL v2 or later.
 
 The ReactPress name, logo, and related branding used in this theme are owned by
 the theme author (ReactPress / FECommunity) and are included here with that

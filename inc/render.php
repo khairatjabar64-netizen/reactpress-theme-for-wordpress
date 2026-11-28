@@ -96,6 +96,7 @@ function reactpress_blog_render_search_modal() {
 		role="dialog"
 		aria-modal="true"
 		aria-labelledby="rp-search-modal-title"
+		tabindex="-1"
 	>
 		<div class="rp-search-modal__backdrop" data-rp-search-close tabindex="-1"></div>
 		<div class="rp-search-modal__panel">
