@@ -60,8 +60,6 @@ A clean two-column Full Site Editing (FSE) theme aligned with the [ReactPress Th
 4. Optional: select the **Dark** style variation under Styles.
 5. Optional: Appearance → Customize → **ReactPress Blog** for colors, infinite scroll, and feed settings.
 
-## Package an update
-
 ## Customize ReactPress Blog
 
 ReactPress Blog includes a Customizer panel for adjusting the theme's colors, header identity options, post feed behavior, and sidebar width.
@@ -103,6 +101,9 @@ Open **ReactPress Blog → Layout & Feed** to adjust the post feed and sidebar:
 - **Sidebar width (rem):** Sets the sidebar width in rem units. Enter a value from **14 to 28**. The default is **18 rem**.
 
 After changing your settings, check the preview and select **Publish** to apply them.
+
+## Package an update
+
 
 ```bash
 bash pack.sh
